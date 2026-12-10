@@ -13,7 +13,7 @@ for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
   else if (/^tel:/.test(u)) { if (!/^tel:\+\d{12,13}$/.test(u)) erros.push('tel inválido: ' + u); }
   else if (/^https?:/.test(u)) {
     const h = new URL(u).hostname;
-    if (!['fonts.googleapis.com', 'fonts.gstatic.com', 'anna-carolina.sistemasdias.com.br', 'www.instagram.com', 'www.google.com'].includes(h)) erros.push('host inesperado: ' + h);
+    if (!['fonts.googleapis.com', 'fonts.gstatic.com', 'anna-carolina.sistemasdias.com.br', 'www.instagram.com', 'www.google.com', 'draannacarol.sistemasdias.com.br'].includes(h)) erros.push('host inesperado: ' + h);
   } else if (!fs.existsSync(path.join(dir, u))) erros.push('arquivo ausente: ' + u);
 }
 const js = fs.readFileSync(path.join(dir, 'js/site.js'), 'utf8');
